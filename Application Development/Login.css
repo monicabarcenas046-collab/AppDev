@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #e9d5ff; /* soft purple prototype background */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-wrapper {
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    width: 950px;
+    background: #f2caf1; /* pinkish-purple inner container background */
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Left Banner Side */
+.banner-side {
+    flex: 1;
+    padding: 30px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers the whole stack nicely in the middle */
+    align-items: center;
+    text-align: center;
+    gap: 30px; /* Controls the exact spacing between the top logo group, text, and bottom image */
+}
+
+.logo-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px; /* Keeps the icon and title close together */
+}
+
+.top-logo-img {
+    width: 160px; /* Adjust this to make the icon bigger or smaller */
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-group h1 {
+    background-color: #ccbbf4;
+    color: #1f2937;
+    font-size: 30px;
+    font-weight: 700;
+    padding: 10px 30px;
+    border-radius: 13px;
+    border: 1px solid #f3c2f6;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.banner-side p {
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.bottom-illustration {
+    width: 100%;
+}
+
+.banner-image {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+/* Right Form Side */
+.form-side {
+    flex: 1.2;
+    background: #f0bdf0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Top Navigation Tabs */
+.form-tabs {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    padding-bottom: 10px;
+}
+
+.form-tabs .tab {
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #6b7280;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.form-tabs .tab.active {
+    color: #1f2937;
+    border-bottom: 3px solid #1f2937;
+}
+
+/* Form Styles */
+.form-box h2 {
+    font-size: 26px;
+    color: #1f2937;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.form-box .subtitle {
+    font-size: 13px;
+    color: #4b5563;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-container i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.input-container #togglePassword,
+.input-container #toggleSignupPassword,
+.input-container #toggleConfirmPassword {
+    left: auto;          /* Clears out the left: 14px rule */
+    right: 15px;         /* Pushes them to the right side */
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 12px 40px 12px 40px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 13px;
+    background-color: #fdf4f8;
+}
+
+.input-container input:focus {
+    outline: none;
+    border-color: #a855f7;
+    background-color: #fff;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.checkbox-label {
+    font-weight: normal;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.options a {
+    color: #4b5563;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: #a3a6e6; /* vibrant pink button matching prototype */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #D941F4;
+}
+
+.divider {
+    text-align: center;
+    border-bottom: 1px solid #d1d5db;
+    line-height: 0.1em;
+    margin: 25px 0;
+}
+
+.divider span {
+    background: #fbcfe8;
+    padding: 0 10px;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-google {
+    width: 100%;
+    padding: 12px;
+    background-color: #fdf4f8;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-google img {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-google:hover {
+    background-color: #f3e8ff;
+}
+
+/* Utility Class */
+.hidden {
+    display: none;
+}

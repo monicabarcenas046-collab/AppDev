@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ka-GROUPO - Workspace Hub</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="stylesheet" href="Dashboard.css">
+    <link rel="stylesheet" href="Workspace.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-box">
+                    <img src="logo-icon.png" alt="Logo Icon" class="brand-icon">
+                    <span class="brand-name">ka- GROUPO</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="Dashboard.html"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li class="nav-item"><a href="Group.html"><i class="fa-solid fa-users"></i> My Groups</a></li>
+                    <li class="nav-item"><a href="Task.html"><i class="fa-solid fa-list-check"></i> Task</a></li>
+                    <li class="nav-item active"><a href="Workspace.html" aria-current="page"><i class="fa-solid fa-layer-group"></i> Workspace</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content workspace-main-content">
+            <header class="workspace-header">
+                <div>
+                    <h1>Workspace Hub</h1>
+                    <p>Keep group notices, useful links, files, and activity together.</p>
+                    <div class="workspace-group-context">
+                        <label class="sr-only" for="workspaceGroupSelect">Show workspace for group</label>
+                        <select id="workspaceGroupSelect" aria-describedby="workspaceGroupMemberCount"></select>
+                        <span id="workspaceGroupMemberCount" class="workspace-group-member-count"></span>
+                    </div>
+                </div>
+                <div class="user-profile-badge">
+                    <img src="banner.png" alt="" class="profile-avatar">
+                    <span class="profile-name">Hi, <span id="userFirstName">there</span>!</span>
+                </div>
+            </header>
+
+            <p id="workspaceNoGroups" class="workspace-empty-group" hidden>
+                Create a group from the <a href="Dashboard.html">Dashboard</a> to use its workspace.
+            </p>
+
+            <div class="workspace-grid">
+                <section class="workspace-panel" aria-labelledby="announcementsHeading">
+                    <h2 id="announcementsHeading"><i class="fa-solid fa-bullhorn"></i> Announcements</h2>
+                    <form id="announcementForm" class="workspace-form">
+                        <label class="sr-only" for="announcementText">Announcement</label>
+                        <textarea id="announcementText" placeholder="Post an announcement or meeting link..." minlength="3" maxlength="500" required></textarea>
+                        <button type="submit">Post Notice</button>
+                    </form>
+                    <div id="announcementsList" class="workspace-list" aria-live="polite"></div>
+                </section>
+
+                <section class="workspace-panel" aria-labelledby="linksHeading">
+                    <h2 id="linksHeading"><i class="fa-solid fa-link"></i> Shared Resources &amp; Links</h2>
+                    <form id="linkForm" class="workspace-form">
+                        <label class="sr-only" for="linkTitle">Resource title</label>
+                        <input type="text" id="linkTitle" placeholder="Resource title (e.g., GitHub Repo)" maxlength="100" required>
+                        <label class="sr-only" for="linkUrl">Resource URL</label>
+                        <input type="url" id="linkUrl" placeholder="https://..." required>
+                        <button type="submit">Share Link</button>
+                    </form>
+                    <div id="linksList" class="workspace-list" aria-live="polite"></div>
+                </section>
+            </div>
+
+            <section class="workspace-panel" aria-labelledby="filesHeading">
+                <h2 id="filesHeading"><i class="fa-solid fa-folder-open"></i> Group Files</h2>
+                <form id="fileForm" class="workspace-form workspace-file-form">
+                    <label for="workspaceFiles">Choose files to upload (up to 10 MB each)</label>
+                    <input type="file" id="workspaceFiles" multiple required>
+                    <button type="submit"><i class="fa-solid fa-upload"></i> Upload Files</button>
+                    <p class="workspace-file-note">Files are saved in this browser for this group and are not synced to other devices.</p>
+                    <p id="fileStatus" class="workspace-file-status" role="status" aria-live="polite"></p>
+                </form>
+                <div id="filesList" class="workspace-list" aria-live="polite"></div>
+            </section>
+
+            <section class="workspace-panel workspace-activity" aria-labelledby="activityHeading">
+                <h2 id="activityHeading"><i class="fa-solid fa-clock-rotate-left"></i> Activity Log &amp; Timeline</h2>
+                <div id="activityLogList" class="workspace-list" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+    <script src="auth-client.js?v=20261130-1"></script>
+    <script src="Workspace.js?v=20261130-2"></script>
+    <script src="Profile.js"></script>
+</body>
+</html>

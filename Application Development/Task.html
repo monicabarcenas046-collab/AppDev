@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ka-GROUPO - Tasks</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="stylesheet" href="Dashboard.css">
+    <link rel="stylesheet" href="Task.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-box">
+                    <img src="logo-icon.png" alt="Logo Icon" class="brand-icon">
+                    <span class="brand-name">ka- GROUPO</span>
+                </div>
+
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="Dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Group.html"><i class="fa-solid fa-users"></i> My Groups</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="Task.html"><i class="fa-solid fa-list-check"></i> Task</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Workspace.html"><i class="fa-solid fa-layer-group"></i> Workspace</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <main class="main-content task-main-content">
+            <header class="top-header task-top-header">
+                <div class="task-heading">
+                    <h1>Task</h1>
+                    <p>Organize and track your group deliverables.</p>
+                    <div class="task-group-context">
+                        <label class="sr-only" for="taskGroupSelect">Show tasks for group</label>
+                        <select id="taskGroupSelect" class="task-group-select"></select>
+                        <span id="taskGroupMemberCount" class="task-group-member-count"></span>
+                    </div>
+                </div>
+                <div class="task-header-actions">
+                    <div class="user-profile-badge">
+                        <img src="banner.png" alt="Profile Avatar" class="profile-avatar">
+                        <span class="profile-name">Hi, <span id="userFirstName">there</span>!</span>
+                    </div>
+                    <button id="openTaskModalBtn" class="task-add-button" type="button">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </div>
+            </header>
+
+            <section class="task-board" aria-label="Task board">
+                <section class="task-column task-column-todo" aria-labelledby="todoHeading">
+                    <h2 id="todoHeading"><span class="task-column-dot"></span>To Do</h2>
+                    <div id="todoColumn" class="task-list"></div>
+                </section>
+                <section class="task-column task-column-progress" aria-labelledby="progressHeading">
+                    <h2 id="progressHeading"><span class="task-column-dot"></span>In Progress</h2>
+                    <div id="inProgressColumn" class="task-list"></div>
+                </section>
+                <section class="task-column task-column-completed" aria-labelledby="completedHeading">
+                    <h2 id="completedHeading"><span class="task-column-dot"></span>Completed</h2>
+                    <div id="completedColumn" class="task-list"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div id="taskModal" class="task-modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+        <div class="task-modal-content">
+            <h2 id="taskModalTitle"><i class="fa-solid fa-list-check"></i> Create New Task</h2>
+            <form id="taskForm" class="task-form">
+                <label for="taskGroup">Group</label>
+                <select id="taskGroup" required></select>
+                <label for="taskTitle">Task title</label>
+                <input type="text" id="taskTitle" placeholder="Task title (3 to 100 characters)" minlength="3" maxlength="100" required>
+                <label for="taskDescription">Description (optional)</label>
+                <textarea id="taskDescription" placeholder="Add details for the person assigned to this task..." maxlength="500" rows="3"></textarea>
+                <label for="taskAssignee">Assign to</label>
+                <select id="taskAssignee" required></select>
+                <label for="taskDate">Due date</label>
+                <input type="date" id="taskDate" required>
+                <label for="taskStatus">Status</label>
+                <select id="taskStatus">
+                    <option value="todo">To Do</option>
+                    <option value="inProgress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <div class="task-modal-actions">
+                    <button type="button" id="closeTaskModal" class="task-cancel-button">Cancel</button>
+                    <button type="submit" class="task-save-button">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth-client.js?v=20261130-1"></script>
+    <script src="Task.js?v=20261130-2"></script>
+    <script src="Profile.js"></script>
+</body>
+</html>

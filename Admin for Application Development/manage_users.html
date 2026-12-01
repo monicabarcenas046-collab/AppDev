@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ka-Groupo - Admin Users</title>
+  <link rel="stylesheet" href="AdminDashboard.css?v=20261201-1" />
+  <style>
+    .records-card { background:var(--surface); border:1px solid var(--border-color); border-radius:16px; padding:24px; overflow:auto; }
+    .records-card h2 { margin:0 0 18px; color:var(--purple-dark); }
+    .records-table { width:100%; border-collapse:collapse; min-width:620px; }
+    .records-table th,.records-table td { padding:12px 14px; border-bottom:1px solid var(--border-color); text-align:left; }
+    .records-table th { color:var(--text-muted); font-size:.82rem; }
+    .records-table td { color:var(--text-dark); }
+    .records-message { color:var(--text-muted); padding:16px 0; }
+    .back-dashboard { display:inline-block; margin:0 0 18px; color:var(--purple-dark); text-decoration:none; font-weight:600; }
+    .record-actions { display:flex; gap:8px; }
+    .status-button { border:0; border-radius:7px; padding:7px 10px; color:#fff; font-weight:600; cursor:pointer; }
+    .status-button:disabled { opacity:.55; cursor:wait; }
+    .approve-button { background:#16834a; }
+    .reject-button { background:#b42336; }
+    .records-message.is-error { color:#b42336; }
+    .records-message.is-success { color:#16834a; }
+  </style>
+</head>
+<body data-record-type="users">
+  <div class="dashboard-shell">
+    <aside class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand"><span class="brand-name">Ka-Groupo</span></div>
+      <nav class="sidebar-nav">
+        <a href="AdminDashboard.html" class="nav-item"><span>Dashboard</span></a>
+        <a href="manage_users.html" class="nav-item is-active" aria-current="page"><span>Users</span></a>
+        <a href="manage_groups.html" class="nav-item"><span>Groups</span></a>
+      </nav>
+      <div class="sidebar-footer"><a href="logout.php" class="nav-item logout-link"><span>Logout</span></a></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar"><a class="back-dashboard" href="AdminDashboard.html">&larr; Dashboard</a></header>
+      <main class="content">
+        <div class="page-header"><h1>Users</h1><p>Admin view of registered accounts</p></div>
+        <section class="records-card" aria-label="User records">
+          <h2>Registered users</h2>
+          <p class="records-message" id="recordsMessage">Loading users…</p>
+          <table class="records-table" id="recordsTable" hidden>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Approval</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="admin_records.js?v=20261130-1"></script>
+</body>
+</html>

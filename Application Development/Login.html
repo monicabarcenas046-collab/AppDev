@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ka-GROUPO - Log In / Sign Up</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="stylesheet" href="Login.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <!-- Left Banner Side -->
+<div class="banner-side">
+    <div class="logo-group">
+        <img src="logo-icon.png" alt="ka-Groupo Logo Icon" class="top-logo-img">
+        <h1>ka- GROUPO</h1>
+    </div>
+    <p>Work together. Stay organized.<br>Get it done.</p>
+    <div class="bottom-illustration">
+        <img src="banner.png" alt="Group Collaboration" class="banner-image">
+    </div>
+</div>
+            <!-- Right Form Side -->
+            <div class="form-side">
+                <!-- Top Tabs Header -->
+                <div class="form-tabs">
+                    <span class="tab active" id="tab-login">Log in</span>
+                    <span class="tab inactive" id="tab-signup">Sign up</span>
+                </div>
+
+                <!-- Log In Form -->
+                <div class="form-box" id="login-box">
+                    <h2>Welcome Back!</h2>
+                    <p class="subtitle">Log in to continue to your account.</p>
+                    <form id="loginForm">
+                        <label>Email or Full Name</label>
+                        <div class="input-container">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="text" id="loginEmail" placeholder="Enter your email or full name" required autocomplete="username">
+                        </div>
+
+                        <label>Password</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+                            <i class="fa-solid fa-eye-slash" id="togglePassword" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #888;"></i>
+                        </div>
+                        
+                        <p id="loginError" style="color: #ef4444; font-size: 12px; margin-top: 5px; display: none;"></p>
+
+                        <div class="options">
+                            <label class="checkbox-label"><input type="checkbox"> Remember me</label>
+                           <a href="ForgotPassword.html" id="forgotPasswordLink">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary">LOG IN</button>
+                    </form>
+
+                    
+                </div>
+
+                <!-- Sign Up Form (Hidden by default) -->
+                <div class="form-box hidden" id="signup-box">
+                    <h2>Create Your Account</h2>
+                    <p class="subtitle">Join ka-Groupo and start collaborating on your group project</p>
+                    <form id="signupForm">
+                        <label>Full Name</label>
+                        <div class="input-container">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="signupName" placeholder="Enter your full name" required minlength="2" maxlength="60" autocomplete="name">
+                        </div>
+
+                        <label>Student Email</label>
+                        <div class="input-container">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="Enter your student Email" required autocomplete="email">
+                        </div>
+
+                        <label>Password</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signupPassword" placeholder="Enter your password" required minlength="12" maxlength="12" autocomplete="new-password">
+                            <i class="fa-solid fa-eye-slash" id="toggleSignupPassword" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6b7280;"></i>
+                        </div>
+
+                        <label>Confirm Password</label>
+                        <div class="input-container">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required minlength="12" maxlength="12" autocomplete="new-password">
+                            <i class="fa-solid fa-eye-slash" id="toggleConfirmPassword" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6b7280;"></i>
+                        </div>
+
+                        <p id="signupError" style="color: #ef4444; font-size: 12px; margin-top: 5px; display: none;"></p>
+
+                        <button type="submit" class="btn-primary">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="Login.js?v=20261130-2"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ka-GROUPO - Dashboard</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="stylesheet" href="Dashboard.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-box">
+                    <img src="logo-icon.png" alt="Logo Icon" class="brand-icon">
+                    <span class="brand-name">ka- GROUPO</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Group.html"><i class="fa-solid fa-users"></i> My Groups</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Task.html"><i class="fa-solid fa-list-check"></i> Task</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Workspace.html"><i class="fa-solid fa-layer-group"></i> Workspace</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="main-content">
+            <!-- Top Header Area -->
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1>What’s up, <span id="userNameDisplay">Monica</span>! 👋</h1>
+                    <p id="headerSubtitle">Welcome to ka-GROUPO! Create your first group or join one to get started.</p>
+                </div>
+                <div class="user-profile-badge">
+                    <img src="banner.png" alt="Profile Avatar" class="profile-avatar">
+                    <span class="profile-name">Hi, <span id="userFirstName">Monica</span>!</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <!-- VIEW 1: Standard Dashboard Home -->
+            <div id="dashboardHomeView">
+                <!-- Stats Overview Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-bg"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h2 id="statActiveGroups">0</h2>
+                            <p>Active Groups</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-bg"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="stat-info">
+                            <h2 id="statTasksDue">0</h2>
+                            <p>Task Due Soon</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-bg"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="stat-info">
+                            <h2 id="statCompleted">0</h2>
+                            <p>Completed task</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Groups Section -->
+                <section class="section-block">
+                    <h2>Recent Groups</h2>
+                    <div id="groupsContainer" class="groups-grid">
+                        <div class="empty-state-card" style="grid-column: span 3; text-align: center; padding: 30px; background: #f0bdf0; border-radius: 12px;">
+                            <p style="color: #4b5563; font-weight: 600; margin-bottom: 10px;">You haven't joined or created any groups yet.</p>
+                            <span style="font-size: 0.85rem; color: #6b7280;">Click on the "Create New Group" card to get started!</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom Section: Deadlines & Create Group Action -->
+                <div class="dashboard-bottom-grid">
+                    <section class="section-block deadlines-section">
+                        <h2>Upcoming Deadlines</h2>
+                        <div id="deadlinesContainer">
+                            <div class="deadline-item">
+                                <div class="deadline-calendar-icon"><i class="fa-regular fa-lightbulb"></i></div>
+                                <div class="deadline-info">
+                                    <strong>Getting Started Tip</strong>
+                                    <span>Create a group to begin tracking your academic deadlines here.</span>
+                                </div>
+                                <span class="deadline-date">Tip</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="create-group-card" id="createNewGroupBtn">
+                        <div class="create-content">
+                            <div class="plus-icon-circle"><i class="fa-solid fa-plus"></i></div>
+                            <span>Create New Group</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: Create Group Form Page -->
+            <div id="createGroupView" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <button id="backToDashboardBtn" style="background: none; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; color: #4b5563; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <h2 style="font-size: 1.4rem; color: #1f2937; font-weight: 700;">Create Group</h2>
+                </div>
+
+                <form id="createGroupForm" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 25px;">
+                    <!-- Left Box: Group Details -->
+                    <div style="background-color: #f0bdf0; padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.4);">
+                        <div style="text-align: center; margin-bottom: 25px;">
+                            <div style="width: 50px; height: 50px; background: #ccbbf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: #1f2937; font-size: 1.2rem;">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <h3 style="font-size: 1rem; color: #1f2937; font-weight: 700;">Group Details</h3>
+                        </div>
+
+                        <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Group Name</label>
+                        <input type="text" id="inputGroupName" placeholder="Enter group name..." minlength="3" maxlength="30" required style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; background-color: #fdf4f8; font-size: 13px; margin-bottom: 20px;">
+
+                        <label style="font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px;">Description (Optional)</label>
+                        <textarea id="inputGroupDesc" placeholder="Enter description..." rows="4" maxlength="300" style="width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 10px; background-color: #fdf4f8; font-size: 13px; resize: none;"></textarea>
+                    </div>
+
+                    <!-- Right Box: Add Members -->
+                    <div style="background-color: #f0bdf0; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.4); display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px; color: #4b5563; font-weight: 600; font-size: 0.9rem;">
+                                <i class="fa-solid fa-arrow-left" style="font-size: 0.8rem;">/ Add Members</i>
+                            </div>
+                            <h3 style="font-size: 1rem; color: #1f2937; font-weight: 700; margin-bottom: 4px;">Invite Friends</h3>
+                            <p style="font-size: 0.75rem; color: #4b5563; margin-bottom: 15px;">Search your friends or add their email</p>
+
+                            <!-- Search Input -->
+                            <div style="position: relative; margin-bottom: 15px;">
+                                <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 12px;"></i>
+                                <input type="text" placeholder="Search by name or email..." style="width: 100%; padding: 10px 10px 10px 35px; border: 1px solid #d1d5db; border-radius: 8px; background: #fdf4f8; font-size: 12px;">
+                            </div>
+
+                            <!-- Dynamic Member Checklist Container -->
+                            <div id="membersChecklistContainer" style="display: flex; flex-direction: column; gap: 10px; max-height: 180px; overflow-y: auto;">
+                                <!-- Registered users will load here dynamically -->
+                            </div>
+                        </div>
+
+                        <button type="submit" style="margin-top: 20px; background-color: #a3a6e6; color: white; padding: 12px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(163,166,230,0.3); width: 100%;">Create Group</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="auth-client.js?v=20261130-1"></script>
+    <script src="Dashboard.js?v=20261130-2"></script>
+    <script src="Profile.js"></script>
+</body>
+</html>

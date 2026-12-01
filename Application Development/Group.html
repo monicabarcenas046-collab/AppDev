@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ka-GROUPO - My Groups</title>
+    <link rel="icon" type="image/png" href="logo-icon.png">
+    <link rel="stylesheet" href="Dashboard.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="brand-box">
+                    <img src="logo-icon.png" alt="Logo Icon" class="brand-icon">
+                    <span class="brand-name">ka- GROUPO</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="Dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="Group.html"><i class="fa-solid fa-users"></i> My Groups</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Task.html"><i class="fa-solid fa-list-check"></i> Task</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Workspace.html"><i class="fa-solid fa-layer-group"></i> Workspace</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="Login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Section -->
+        <main class="main-content">
+            <!-- Top Header Area -->
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1 id="pageTitle">My Groups</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #6b7280; font-size: 13px;"></i>
+                        <input type="text" id="groupSearchInput" placeholder="Search groups..." style="padding: 8px 14px 8px 38px; border-radius: 50px; border: 1px solid #d1d5db; background: #fff; font-size: 13px; width: 220px; outline: none;">
+                    </div>
+                    <div class="user-profile-badge">
+                        <img src="banner.png" alt="Profile Avatar" class="profile-avatar">
+                        <span class="profile-name">Hi, <span id="userFirstName">Monica</span>!</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW 1: Groups List View -->
+            <div id="groupsListView" style="padding: 20px 40px;">
+                <div id="myGroupsListContainer" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- Dynamically loaded user groups will appear here -->
+                </div>
+            </div>
+
+            <!-- VIEW 2: Single Group Detail View -->
+            <div id="groupDetailView" style="display: none; padding: 20px 40px;">
+                <button id="backToGroupsBtn" style="background: none; border: none; font-size: 0.95rem; font-weight: 600; cursor: pointer; color: #4b5563; display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+
+                <!-- Group Header Info Bar -->
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                    <div style="width: 50px; height: 50px; background-color: #ccbbf4; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1f2937; font-size: 1.4rem;">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h2 id="detailGroupName" style="font-size: 1.3rem; color: #1f2937; font-weight: 700;">Application development</h2>
+                        <span id="detailGroupMembersCount" style="font-size: 0.85rem; color: #4b5563;"><i class="fa-solid fa-users"></i> 4 members</span>
+                    </div>
+                </div>
+
+                <!-- Sub-tabs -->
+                <div style="display: flex; gap: 30px; border-bottom: 2px solid rgba(0,0,0,0.08); margin-bottom: 20px; font-weight: 600; font-size: 0.95rem;">
+                    <span style="padding-bottom: 8px; border-bottom: 2px solid #1f2937; color: #1f2937; cursor: pointer;">Overview</span>
+                    <span style="padding-bottom: 8px; color: #6b7280; cursor: pointer;">Task</span>
+                </div>
+
+                <!-- Content Grid -->
+                <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 25px;">
+                    <!-- Left: Project Description Box -->
+                    <div style="background-color: #f0bdf0; padding: 25px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.4);">
+                        <h3 style="font-size: 1rem; color: #1f2937; font-weight: 700; margin-bottom: 12px;">Project Description</h3>
+                        <p id="detailGroupDesc" style="font-size: 0.9rem; color: #4b5563; line-height: 1.5;">Build a simple and responsive website for our project</p>
+                    </div>
+
+                    <!-- Right: Members Panel Box -->
+                    <div style="background-color: #f0bdf0; padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.4); display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="font-size: 1rem; color: #1f2937; font-weight: 700; margin-bottom: 15px;">Members</h3>
+                            <div id="detailMembersList" style="display: flex; flex-direction: column; gap: 12px; max-height: 180px; overflow-y: auto;">
+                                <!-- Members injected via JS -->
+                            </div>
+                        </div>
+                        <button id="addMemberBtn" style="margin-top: 20px; background-color: #a3a6e6; color: white; padding: 10px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; box-shadow: 0 4px 6px rgba(163,166,230,0.3);">
+                          <i class="fa-solid fa-plus"></i> Add Member
+                         </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+<!-- Add Member Modal Overlay -->
+<div id="addMemberModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: #fdf4f8; padding: 30px; border-radius: 20px; width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.8);">
+        <h3 style="font-size: 1.1rem; color: #1f2937; font-weight: 700; margin-bottom: 15px;"><i class="fa-solid fa-user-plus"></i> Add Members to Group</h3>
+        <p style="font-size: 0.85rem; color: #4b5563; margin-bottom: 12px;">Select registered users to add:</p>
+        
+        <!-- Checklist container for users -->
+        <div id="modalMembersChecklist" style="max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; background: rgba(255,255,255,0.6); padding: 12px; border-radius: 12px; border: 1px solid #e5e7eb;">
+            <!-- Injected via JS -->
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button id="closeModalBtn" style="background: #e5e7eb; color: #374151; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">Cancel</button>
+            <button id="confirmAddMembersBtn" style="background: #6366f1; color: white; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.85rem; box-shadow: 0 4px 6px rgba(99,102,241,0.3);">Add Selected</button>
+        </div>
+    </div>
+</div>
+    <script src="auth-client.js?v=20261130-1"></script>
+    <script src="Group.js?v=20261130-3"></script>
+    <script src="Profile.js"></script>
+</body>
+</html>
